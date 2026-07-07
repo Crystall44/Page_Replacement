@@ -65,6 +65,7 @@ gcc -Wall -Wextra -std=c11 -o page_replacement main.c fifo.c lru.c clock_sweep.c
 
 # Консольный вывод
   
+```
 Тесты алгоритмов замещения страниц FIFO, LRU, Clock Sweep  
   
 Тест 1: базовые попадания и промахи  
@@ -92,3 +93,4 @@ LRU и Clock Sweep близки и оба лучше FIFO на повторяю�
 Всего: 25  
   
 Все тесты пройдены успешно!
+```
