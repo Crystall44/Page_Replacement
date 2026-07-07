@@ -18,6 +18,22 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="clock_sweep.h" />
+    <ClInclude Include="fifo.h" />
+    <ClInclude Include="lru.h" />
+    <ClInclude Include="page_replacement.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="clock_sweep.c" />
+    <ClCompile Include="fifo.c" />
+    <ClCompile Include="lru.c" />
+    <ClCompile Include="main.c" />
+    <ClCompile Include="page_replacement.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
