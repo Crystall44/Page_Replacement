@@ -28,4 +28,6 @@ void fifo_destroy(FIFO* fifo);
 // Получить текущее состояние буфера в виде строки
 void fifo_get_state(FIFO* fifo, char* buffer, int buffer_size);
 
+SimulationResult fifo_simulate_silent(int page_references[], int reference_count, int frame_count);
+
 #endif

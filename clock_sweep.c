@@ -105,49 +105,25 @@ void clock_sweep_destroy(ClockSweep* cs) {
     (void)cs;
 }
 
-// Запуск полной симуляции Clock Sweep на заданной строке запросов
+// Запуск симуляции Clock Sweep на заданной строке запросов
 SimulationResult clock_sweep_simulate(int page_references[], int reference_count, int frame_count) {
     ClockSweep cs;
     SimulationResult result;
-
     init_result(&result);
     clock_sweep_init(&cs, frame_count);
 
-    printf("\nСимуляция Clock Sweep (Фреймов: %d)\n", frame_count);
-    printf("Обозначения: * = позиция стрелки, ' = бит обращения установлен\n");
-    printf("%-8s %-10s %-40s %s\n", "Шаг", "Страница", "Состояние буфера", "Результат");
-    printf("----------------------------------------------------------------------\n");
-
     for (int i = 0; i < reference_count; i++) {
-        int page = page_references[i];
-        bool hit = clock_sweep_access(&cs, page);
-
-        // Обновляем статистику
+        bool hit = clock_sweep_access(&cs, page_references[i]);
         if (hit) {
             result.hits++;
         }
         else {
             result.page_faults++;
         }
-
-        // Выводим текущий шаг в терминал
-        char state[256];
-        clock_sweep_get_state(&cs, state, sizeof(state));
-        printf("%-8d %-10d %-40s %s\n", i + 1, page, state, hit ? "HIT" : "MISS");
-
-        // Сохраняем снимок в лог для последующего анализа
-        snprintf(result.steps_log[i], sizeof(result.steps_log[i]), "Шаг %d: Страница %d - %s | %s", i + 1, page, state, hit ? "HIT" : "MISS");
     }
 
-    // Итоговая статистика
     result.total_steps = reference_count;
     result.hit_ratio = (double)result.hits / reference_count * 100.0;
-
-    printf("\nРезультаты Clock Sweep:\n");
-    printf("Промахов: %d\n", result.page_faults);
-    printf("Попаданий: %d\n", result.hits);
-    printf("Процент попаданий: %.1f%%\n", result.hit_ratio);
-
     clock_sweep_destroy(&cs);
     return result;
 }

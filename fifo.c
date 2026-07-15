@@ -118,50 +118,25 @@ void fifo_destroy(FIFO* fifo) {
 	(void)fifo; 
 }
 
-// Запуск полной симуляции FIFO на заданной строке запросов
-// page_references[] - последовательность номеров страниц
+// Запуск симуляции FIFO на заданной строке запросов
 SimulationResult fifo_simulate(int page_references[], int reference_count, int frame_count) {
 	FIFO fifo;
 	SimulationResult result;
-
 	init_result(&result);
 	fifo_init(&fifo, frame_count);
 
-	printf("\nСимуляция FIFO (Фреймов: %d)\n", frame_count);
-	printf("%-8s %-10s %-30s %s\n", "Шаг", "Страница", "Состояние буфера", "Результат");
-	printf("--------------------------------------------------------------\n");
-
 	for (int i = 0; i < reference_count; i++) {
-		int page = page_references[i];
-		bool hit = fifo_access(&fifo, page);
-
-		// Обновляем статистику
+		bool hit = fifo_access(&fifo, page_references[i]);
 		if (hit) {
 			result.hits++;
 		}
 		else {
 			result.page_faults++;
 		}
-
-		// Выводим текущий шаг в терминал
-		char state[256];
-		fifo_get_state(&fifo, state, sizeof(state));
-
-		printf("%-8d %-10d %-30s %s\n", i + 1, page, state, hit ? "HIT" : "MISS");
-
-		// Сохраняем снимок в лог для последующего анализа
-		snprintf(result.steps_log[i], sizeof(result.steps_log[i]), "Шаг %d: Страница %d - %s | %s", i + 1, page, state, hit ? "HIT" : "MISS");
 	}
 
-	// Итоговая статистика
 	result.total_steps = reference_count;
 	result.hit_ratio = (double)result.hits / reference_count * 100.0;
-
-	printf("\nРезультаты FIFO:\n");
-	printf("Промахов: %d\n", result.page_faults);
-	printf("Попаданий: %d\n", result.hits);
-	printf("Процент попаданий: %.1f%%\n", result.hit_ratio);
-
 	fifo_destroy(&fifo);
 	return result;
 }

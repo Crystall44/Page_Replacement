@@ -7,6 +7,8 @@
 #include "lru.h"
 #include "clock_sweep.h"
 
+#include "benchmark.h"
+
 static int passed = 0;
 static int failed = 0;
 
@@ -320,6 +322,8 @@ int main(void) {
     else {
         printf("\nВнимание: есть проваленные проверки.\n");
     }
+
+    run_benchmark();
 
     return 0;
 }

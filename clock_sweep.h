@@ -28,4 +28,6 @@ void clock_sweep_destroy(ClockSweep* cs);
 // Получить текущее состояние буфера в виде строки
 void clock_sweep_get_state(ClockSweep* cs, char* buffer, int buffer_size);
 
+SimulationResult clock_sweep_simulate_silent(int page_references[], int reference_count, int frame_count);
+
 #endif

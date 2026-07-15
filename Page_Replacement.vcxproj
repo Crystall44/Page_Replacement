@@ -19,12 +19,14 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="benchmark.h" />
     <ClInclude Include="clock_sweep.h" />
     <ClInclude Include="fifo.h" />
     <ClInclude Include="lru.h" />
     <ClInclude Include="page_replacement.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="benchmark.c" />
     <ClCompile Include="clock_sweep.c" />
     <ClCompile Include="fifo.c" />
     <ClCompile Include="lru.c" />

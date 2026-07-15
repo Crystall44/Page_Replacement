@@ -229,48 +229,25 @@ void lru_destroy(LRU* lru) {
 }
 
 
-// Запуск полной симуляции LRU на заданной строке запросов
+// Запуск симуляции LRU на заданной строке запросов
 SimulationResult lru_simulate(int page_references[], int reference_count, int frame_count) {
     LRU lru;
     SimulationResult result;
-
     init_result(&result);
     lru_init(&lru, frame_count);
 
-    printf("\nСимуляция LRU (Фреймов: %d)\n", frame_count);
-    printf("%-8s %-10s %-35s %s\n", "Шаг", "Страница", "Состояние буфера", "Результат");
-    printf("-------------------------------------------------------------------\n");
-
     for (int i = 0; i < reference_count; i++) {
-        int page = page_references[i];
-        bool hit = lru_access(&lru, page);
-
-        // Обновляем статистику
+        bool hit = lru_access(&lru, page_references[i]);
         if (hit) {
             result.hits++;
         }
         else {
             result.page_faults++;
         }
-
-        // Выводим текущий шаг в терминал
-        char state[256];
-        lru_get_state(&lru, state, sizeof(state));
-        printf("%-8d %-10d %-35s %s\n", i + 1, page, state, hit ? "HIT" : "MISS");
-
-        // Сохраняем снимок в лог для последующего анализа
-        snprintf(result.steps_log[i], sizeof(result.steps_log[i]), "Шаг %d: Страница %d - %s | %s", i + 1, page, state, hit ? "HIT" : "MISS");
     }
 
-    // Итоговая статистика
     result.total_steps = reference_count;
     result.hit_ratio = (double)result.hits / reference_count * 100.0;
-
-    printf("\nРезультаты LRU:\n");
-    printf("Промахов: %d\n", result.page_faults);
-    printf("Попаданий: %d\n", result.hits);
-    printf("Процент попаданий: %.1f%%\n", result.hit_ratio);
-
     lru_destroy(&lru);
     return result;
 }

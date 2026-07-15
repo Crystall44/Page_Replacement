@@ -39,4 +39,6 @@ LRUNode* lru_create_node(int page);
 void lru_move_to_front(LRU* lru, LRUNode* node);
 void lru_remove_tail(LRU* lru);
 
+SimulationResult lru_simulate_silent(int page_references[], int reference_count, int frame_count);
+
 #endif

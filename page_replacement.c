@@ -7,8 +7,4 @@ void init_result(SimulationResult* result) {
     result->hits = 0;
     result->hit_ratio = 0.0;
     result->total_steps = 0;
-
-    for (int i = 0; i < MAX_PAGE_REFERENCES; i++) {
-        result->steps_log[i][0] = '\0';
-    }
 }
